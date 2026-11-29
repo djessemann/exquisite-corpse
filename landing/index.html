@@ -126,7 +126,11 @@ h1 {
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
   .download a#app-store-link { display: none; }
   .download .qr { display: inline-flex; }
-  :root { --card-w: clamp(80px, calc((100svh - 582px) / 2.05), 190px); }
+  /* the drawings sit still in one centered row: no scrolling, no repeats, no fading edges */
+  :root { --card-w: min(clamp(80px, calc((100svh - 582px) / 2.05), 190px), calc((100vw - 64px - 5 * var(--gap)) / 6)); }
+  .gallery { -webkit-mask-image: none; mask-image: none; }
+  .track { animation: none; margin: 0 auto; padding-left: var(--gap); }
+  .track figure[aria-hidden="true"] { display: none; }
 }
 
 /* ---- footer ---- */
