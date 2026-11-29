@@ -7,7 +7,7 @@ One static page. No build step. Upload this whole folder to any static host
 
 - `index.html`: the page
 - `logo.svg`: the squiggle
-- `drawings/`: gallery images (the `example-*.svg` files are placeholders)
+- `drawings/`: gallery images, drawings made in the game (1200x2420 PNGs)
 - `app-store-badge.svg`: placeholder App Store badge
 - `og-image.png`: 1200x630 preview image for links shared in iMessage, Slack, etc.
 - `privacy/`: privacy policy (placeholder). Use its URL as the Privacy Policy URL in App Store Connect.
@@ -17,9 +17,9 @@ One static page. No build step. Upload this whole folder to any static host
 
 ## Before launch
 
-1. **Drawings**: put the real PNGs in `drawings/` and change the `src` paths in
-   the gallery section of `index.html`. Add or remove `<figure>` lines freely.
-   The loop copies them on its own. Delete the `example-*.svg` files after.
+1. **Drawings**: done. To change them, put PNGs in `drawings/` and update the
+   `src` paths in the gallery section of `index.html`. Add or remove `<figure>`
+   lines freely; the loop copies them on its own.
 2. **App Store link**: replace `href="#"` on `#app-store-link` with the real
    App Store URL.
 3. **Official badge**: download the official "Download on the App Store" badge
