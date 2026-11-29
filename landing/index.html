@@ -149,7 +149,7 @@ footer nav { margin-bottom: 2px; font-size: 12px; }
 /* people who ask for less motion: no auto scroll, swipe instead */
 @media (prefers-reduced-motion: reduce) {
   .logo path { animation: none; stroke-dashoffset: 0; }
-  .track { animation: none; }
+  .track { animation: none; margin: 0 auto; padding-left: var(--gap); }  /* centered when the row is narrower than the screen; the padding balances the gap after the last card */
   .gallery { overflow-x: auto; }
   .track figure[aria-hidden="true"] { display: none; }
 }
