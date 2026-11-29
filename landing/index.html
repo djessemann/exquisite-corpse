@@ -149,7 +149,7 @@ footer nav { margin-bottom: 2px; font-size: 12px; }
 /* people who ask for less motion: no auto scroll, swipe instead */
 @media (prefers-reduced-motion: reduce) {
   .logo path { animation: none; stroke-dashoffset: 0; }
-  .track { animation: none; }
+  .track { animation: none; margin: 0 auto; padding-left: var(--gap); }  /* centered when the row is narrower than the screen; the padding balances the gap after the last card */
   .gallery { overflow-x: auto; }
   .track figure[aria-hidden="true"] { display: none; }
 }
@@ -172,17 +172,15 @@ footer nav { margin-bottom: 2px; font-size: 12px; }
   </section>
 
   <section class="gallery" aria-label="drawings made in the game">
-    <!-- To use real drawings: put the PNGs in drawings/ and change the src paths below.
-         Add or remove <figure> lines as you like. The loop copies them automatically. -->
+    <!-- Drawings made in the game. Add or remove <figure> lines as you like; the loop copies them automatically.
+         Each image is a 1200x2420 PNG (2x the 600x1210 drawing size). -->
     <div class="track" id="track">
-      <figure><img src="drawings/example-1.svg" alt="a drawing made in exquisite sketch" loading="lazy" /></figure>
-      <figure><img src="drawings/example-2.svg" alt="a drawing made in exquisite sketch" loading="lazy" /></figure>
-      <figure><img src="drawings/example-3.svg" alt="a drawing made in exquisite sketch" loading="lazy" /></figure>
-      <figure><img src="drawings/example-4.svg" alt="a drawing made in exquisite sketch" loading="lazy" /></figure>
-      <figure><img src="drawings/example-5.svg" alt="a drawing made in exquisite sketch" loading="lazy" /></figure>
-      <figure><img src="drawings/example-6.svg" alt="a drawing made in exquisite sketch" loading="lazy" /></figure>
-      <figure><img src="drawings/example-7.svg" alt="a drawing made in exquisite sketch" loading="lazy" /></figure>
-      <figure><img src="drawings/example-8.svg" alt="a drawing made in exquisite sketch" loading="lazy" /></figure>
+      <figure><img src="drawings/drawing-1.png" alt="a drawing made in exquisite sketch: an eagle head with a blue furry body and legs" width="600" height="1210" loading="lazy" /></figure>
+      <figure><img src="drawings/drawing-2.png" alt="a drawing made in exquisite sketch: a cat head with a green snake body and striped legs" width="600" height="1210" loading="lazy" /></figure>
+      <figure><img src="drawings/drawing-3.png" alt="a drawing made in exquisite sketch: a puppy head, a heart sweater, a pink tutu and orange legs" width="600" height="1210" loading="lazy" /></figure>
+      <figure><img src="drawings/drawing-4.png" alt="a drawing made in exquisite sketch: a pink axolotl head, a pink body with a yellow egg, and an orange skirt" width="600" height="1210" loading="lazy" /></figure>
+      <figure><img src="drawings/drawing-5.png" alt="a drawing made in exquisite sketch: an orange grinning sun head with a heart body" width="600" height="1210" loading="lazy" /></figure>
+      <figure><img src="drawings/drawing-6.png" alt="a drawing made in exquisite sketch: a brown puppy with a long body and pink boots" width="600" height="1210" loading="lazy" /></figure>
     </div>
   </section>
 
