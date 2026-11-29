@@ -118,6 +118,16 @@ h1 {
 .download a { display: inline-block; line-height: 0; border-radius: 8px; }
 .download a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .download img { height: 54px; width: auto; }
+.download .qr { display: none; align-items: center; gap: 16px; color: var(--ink); text-decoration: none; text-align: left; }
+.qr-code { display: block; width: 96px; height: 96px; }
+.qr-code svg { display: block; width: 100%; height: 100%; }
+.qr-text { font-size: 13px; line-height: 1.5; color: var(--muted); }
+/* desktop (a big screen with a mouse): show the QR code instead of the badge */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .download a#app-store-link { display: none; }
+  .download .qr { display: inline-flex; }
+  :root { --card-w: clamp(80px, calc((100svh - 582px) / 2.05), 190px); }
+}
 
 /* ---- footer ---- */
 footer {
@@ -165,9 +175,14 @@ footer nav { margin-bottom: 2px; font-size: 12px; }
 
 <main>
   <section class="download">
-    <!-- Replace # with the App Store link once the app is live. -->
+    <!-- Replace # with the App Store link once the app is live. The desktop QR code uses this same link. -->
     <a href="#" id="app-store-link" aria-label="Download exquisite sketch on the App Store">
       <img src="app-store-badge.svg" alt="Download on the App Store" width="162" height="54" />
+    </a>
+    <!-- On desktop the badge is swapped for a QR code of the same link, made by the script below. -->
+    <a class="qr" id="qr-link" href="#">
+      <span class="qr-code" id="qr-code" aria-hidden="true"></span>
+      <span class="qr-text">scan with your phone camera<br />to get the app</span>
     </a>
   </section>
 
@@ -191,6 +206,26 @@ footer nav { margin-bottom: 2px; font-size: 12px; }
   Apple, the Apple logo, and App Store are trademarks of Apple Inc.
 </footer>
 
+<script src="vendor/qrcode.js"></script>
+<script>
+// QR code for desktop visitors: points at the App Store link. Until that link is set (href="#"),
+// it points at this page, which shows the App Store badge when opened on a phone.
+(function () {
+  var link = document.getElementById("app-store-link");
+  var href = link.getAttribute("href");
+  var target = (href && href !== "#") ? link.href : location.href.split("#")[0];
+  document.getElementById("qr-link").href = target;
+  if (typeof qrcode !== "function") return;
+  var qr = qrcode(0, "M");
+  qr.addData(target);
+  qr.make();
+  var n = qr.getModuleCount(), quiet = 2, size = n + quiet * 2, d = "";
+  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++)
+    if (qr.isDark(r, c)) d += "M" + (c + quiet) + " " + (r + quiet) + "h1v1h-1z";
+  document.getElementById("qr-code").innerHTML =
+    '<svg viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges"><rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#1a1a1a"/></svg>';
+})();
+</script>
 <script>
 // Make the gallery loop seamlessly: copy the set once so it can slide by half its width.
 // Also keep it wide enough to fill very wide screens.

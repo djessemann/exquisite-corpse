@@ -13,6 +13,7 @@ One static page. No build step. Upload this whole folder to any static host
 - `privacy/`: privacy policy (placeholder). Use its URL as the Privacy Policy URL in App Store Connect.
 - `support/`: support page (placeholder). Use its URL as the Support URL in App Store Connect.
 - `page.css`: shared styles for the privacy and support pages
+- `vendor/qrcode.js`: makes the desktop QR code (qrcode-generator, MIT license)
 - `favicon.svg`, `apple-touch-icon.png`, `fonts/`
 
 ## Before launch
@@ -21,7 +22,9 @@ One static page. No build step. Upload this whole folder to any static host
    `src` paths in the gallery section of `index.html`. Add or remove `<figure>`
    lines freely; the loop copies them on its own.
 2. **App Store link**: replace `href="#"` on `#app-store-link` with the real
-   App Store URL.
+   App Store URL. On desktop the badge is replaced by a QR code made from this
+   same link, so this one change updates both. Until it's set, the QR code
+   points at the landing page itself.
 3. **Official badge**: download the official "Download on the App Store" badge
    from Apple's marketing tools (tools.applemarketingtools.com) and save it over
    `app-store-badge.svg`. Apple asks that sites use their artwork as is.
